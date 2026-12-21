@@ -1,0 +1,35 @@
+<!-- Saved Plotly figures from data_analysis.ipynb. The PNGs stay available for printing. -->
+<script src="assets/plotly.min.js"></script>
+<script src="assets/plots.js"></script>
+<script>
+window.addEventListener('load', () => {
+  if (!window.Reveal || !window.Plotly || !window.slidePlots) return;
+
+  async function showChart() {
+    const slide = Reveal.getCurrentSlide();
+    const chart = slide && window.slidePlots[slide.id];
+    if (!chart || location.search.includes('print-pdf')) return;
+    const frame = slide.querySelector(':scope > p');
+    if (!frame || frame.querySelector('.live-plot')) return;
+
+    const plot = document.createElement('span');
+    plot.className = 'live-plot';
+    const w = 1080, h = chart.layout.height;
+    const scale = Math.min(frame.clientWidth / w, frame.clientHeight / h);
+    plot.style.width = w + 'px';
+    plot.style.height = h + 'px';
+    plot.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+    frame.appendChild(plot);
+    chart.layout.width = w;
+    chart.layout.hoverlabel = {bgcolor: 'white', font: {size: 16, color: '#20343B'}};
+    await Plotly.newPlot(plot, chart.data, chart.layout,
+      {displayModeBar: false, scrollZoom: false, responsive: false});
+    frame.classList.add('ready-plot');
+  }
+
+  const draw = () => requestAnimationFrame(showChart);
+  Reveal.on('ready', draw);
+  Reveal.on('slidechanged', draw);
+  if (Reveal.isReady()) draw();
+});
+</script>

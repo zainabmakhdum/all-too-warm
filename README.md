@@ -99,6 +99,7 @@ I used OpenAI's Codex to support the following:
 - **Coding and Debugging** - data extraction (e.g., text extraction from pdfs and websites) as well as troubleshooting errors and writing code such as for implementing proportionally scaled circles to preresent the crown diameters of pin and bur oak trees.
 - **Visualization Design** - making interactive features, formatting and coloring consistencies, and label positioning.
 - **Repo Cleanup** - requested codex to remove any data/extra notebooks irrelevant to the project that I had previously created. 
+- **Presentation Slides** - title page image generation by codex. Codex helped with visual design, structuring, layout of the slides. Written content and findings are my own. 
 
 All in all - I reviewed and modified AI-generated outputs wherever utilized and made the final decisions regarding any implementation and visual design. 
 

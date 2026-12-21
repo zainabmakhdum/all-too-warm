@@ -1,0 +1,413 @@
+/* The slide canvas is 1440 × 810. */
+:root {
+  --teal: #00756c;
+  --purple: #70439d;
+  --ink: #172f39;
+  --muted: #49616b;
+  --edge: 48px;
+}
+.reveal {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-size: 31px;
+  color: var(--ink);
+}
+.reveal .slides section.slide {
+  height: 100%;
+  box-sizing: border-box;
+  padding: 65px var(--edge) 62px;
+  text-align: left;
+  transition-duration: .2s !important;
+}
+.reveal .slides p { margin: 0; }
+.reveal .slides section h2 {
+  color: var(--ink);
+  font: 400 46px/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -.023em;
+  text-transform: none;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Keep the original cover artwork edge to edge. */
+.reveal .slides section.cover { padding: 0; }
+.reveal section.cover h2,
+body:has(section.cover.present) .reveal .slide-number { display: none !important; }
+.reveal section.cover p, .reveal section.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  object-fit: contain;
+}
+
+/* Project name and short topic label. */
+.reveal section.slide:not(.cover)::before,
+.reveal section.slide[data-topic]::after {
+  position: absolute;
+  top: 20px;
+  right: var(--edge);
+  font: 700 17px/22px "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.reveal section.slide:not(.cover)::before {
+  content: "All Too Warm";
+  left: var(--edge);
+  color: var(--teal);
+  padding-bottom: 11px;
+  border-bottom: 1.5px solid #c8d8d8;
+}
+.reveal section.slide[data-topic]::after {
+  content: attr(data-topic);
+  white-space: pre;
+  color: var(--purple);
+}
+body .reveal .slide-number {
+  color: var(--teal);
+  background: none;
+  font: 700 16px/20px "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+  right: calc(50% - (var(--slide-width) / 2 - var(--edge)) * var(--slide-scale));
+  bottom: calc(50% - (var(--slide-height) / 2 - 19px) * var(--slide-scale));
+  transform-origin: right bottom;
+  transform: scale(var(--slide-scale));
+}
+body .reveal .slide-number .slide-number-delimiter { margin: 0 10px; }
+
+/* Keep the citywide canopy goal separate from the street planting question. */
+.reveal .slides #intro.present,
+.reveal .pdf-page #intro {
+  display: flex !important;
+  flex-direction: column;
+}
+.reveal .slides #intro h2 {
+  margin-top: 25px;
+  font-size: 77px;
+  letter-spacing: -.035em;
+}
+.reveal #intro h2 em { color: var(--teal); }
+.reveal #intro .motivation p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 32px;
+  line-height: 1.3;
+}
+.reveal #intro .canopy-goal {
+  margin: auto 0;
+  text-align: center;
+}
+.reveal #intro .canopy-goal > p {
+  font-size: 29px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.reveal #intro .canopy-goal sup {
+  font-size: .65em;
+  vertical-align: super;
+  margin-left: 4px;
+}
+.reveal #intro .canopy-goal a,
+.reveal #sources .plan-source a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: .14em;
+  text-decoration-thickness: 1px;
+}
+.reveal #intro .canopy-goal a:is(:hover, :focus-visible),
+.reveal #sources .plan-source a:is(:hover, :focus-visible) { color: var(--purple); }
+.reveal #intro .canopy-values p {
+  display: grid;
+  grid-template-columns: 1fr 158px 1fr;
+  align-items: baseline;
+  margin: 21px auto 0;
+  max-width: 990px;
+  font: 400 140px/1.05 Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -.045em;
+  color: var(--purple);
+}
+.reveal #intro .canopy-values .canopy-target { color: var(--teal); }
+.reveal #intro .canopy-values .canopy-arrow {
+  font: 400 100px/1 "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  letter-spacing: 0;
+  transform: translateY(-.12em);
+}
+.reveal #intro .canopy-year {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  font: 500 27px/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+}
+.reveal #intro .research-question p {
+  border-left: 5px solid var(--teal);
+  padding-left: 24px;
+  font: 400 37px/1.27 Georgia, "Times New Roman", serif;
+  text-wrap: balance;
+}
+.reveal .slides #sources .plan-source p {
+  max-width: 100%;
+  font-size: 27px;
+  margin: 0 0 .35em;
+}
+.reveal #sources .plan-source strong { color: var(--teal); }
+.reveal #sources .plan-source a { font-size: 23px; }
+
+/* Keep the city plan and the grouped links on one reference slide. */
+.reveal .slides #sources h2 { margin-bottom: 30px; }
+.reveal .slides #sources .plan-source {
+  border-left: 4px solid var(--teal);
+  padding-left: 20px;
+}
+.reveal .slides .source-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 46px;
+  margin-top: 46px;
+}
+.reveal .source-group { --accent: var(--teal); }
+.reveal .source-group:nth-child(2) { --accent: var(--purple); }
+.reveal .slides .source-group h3 {
+  font: 400 36px/1.2 Georgia, "Times New Roman", serif;
+  color: var(--accent);
+  text-transform: none;
+  letter-spacing: -.02em;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 0 23px;
+  padding-bottom: 12px;
+}
+.reveal .slides .source-group ul {
+  list-style: none;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.reveal .slides .source-group li {
+  margin: 0 0 24px;
+  font-size: 25px;
+  line-height: 1.3;
+}
+.reveal .slides .source-group a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 60%, white);
+  text-decoration-thickness: 1px;
+}
+.reveal .slides .source-group a + a { color: var(--accent); font-size: .85em; }
+.reveal .slides .source-group a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+/* Appendix labels are part of the headings, including in the slide menu. */
+.reveal .slides .appendix-label {
+  display: block;
+  color: var(--purple);
+  font: 700 26px/1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  margin: 4px 0 8px;
+}
+
+/* Preserve the README wording, with the author's review statement at the bottom. */
+.reveal .slides #ai-disclosure h2 { margin-bottom: 32px; }
+.reveal .slides #ai-disclosure > p {
+  font-size: 28px;
+  line-height: 1.35;
+}
+.reveal .slides #ai-disclosure ul {
+  display: block;
+  margin: 25px 0 0 1em;
+  font-size: 26px;
+}
+.reveal .slides #ai-disclosure li {
+  line-height: 1.32;
+  margin-bottom: 20px;
+  padding-left: 5px;
+  text-wrap: pretty;
+}
+.reveal #ai-disclosure li::marker { color: var(--purple); }
+.reveal #ai-disclosure li strong { color: var(--teal); }
+.reveal .slides #ai-disclosure > p:last-of-type {
+  border-left: 4px solid var(--teal);
+  padding-left: 20px;
+  margin-top: 38px;
+  font-size: 26px;
+  text-wrap: pretty;
+}
+
+/* Supporting text on the remaining text slides. */
+.reveal .slides section.opening h2 { margin-bottom: 42px; }
+.reveal .slides .opening p { max-width: 1180px; margin: .6em 0; line-height: 1.4; }
+.reveal .slides .opening .lead p {
+  border-left: 5px solid var(--teal);
+  padding-left: 24px;
+  margin: 0 0 36px;
+  font: 400 38px/1.27 Georgia, "Times New Roman", serif;
+  color: var(--ink);
+}
+.reveal .slides .opening .details { font-size: 29px; line-height: 1.4; }
+.reveal .slides .opening .details ul,
+.reveal .slides .opening .details ol { margin: 0 0 0 1.25em; }
+.reveal .slides .opening li { margin: 0 0 .55em; }
+.reveal .opening li::marker { color: var(--teal); }
+
+/* Study size and the four cycles used in the two-period comparison. */
+.reveal .slides .method-sources {
+  color: var(--muted);
+  font-size: 24px;
+  margin-top: 7px;
+}
+.reveal .slides .method-counts, .reveal .slides .summary-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 54px;
+  margin: 29px 0 0;
+}
+.reveal .method-counts .count p {
+  font-size: 27px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.reveal .method-counts .count strong {
+  display: block;
+  color: var(--teal);
+  font: 400 74px/1.1 Georgia, "Times New Roman", serif;
+  font-variant-numeric: lining-nums;
+  margin-bottom: 10px;
+}
+.reveal .slides .method-prep {
+  font-size: 25px;
+  margin-top: 34px;
+  text-wrap: pretty;
+}
+.reveal .slides .method-prep strong {
+  display: block;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.reveal .slides .periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 35px;
+}
+.reveal .periods .earlier { --period: var(--purple); }
+.reveal .periods .later { --period: var(--teal); }
+.reveal .periods p { text-align: center; font-size: 26px; }
+.reveal .periods strong { color: var(--period); font-weight: 600; }
+.reveal .periods p:has(.cycle) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 13px;
+  border-top: 5px solid var(--period);
+}
+.reveal .periods .cycle { padding: 17px 0 4px; font-variant-numeric: tabular-nums; }
+.reveal .periods .cycle + .cycle { border-left: 2px solid #c8d8d8; }
+.reveal .slides .method-note {
+  border-left: 4px solid var(--teal);
+  padding-left: 18px;
+  margin-top: 45px;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+/* Each column accepts regular Markdown paragraphs or bullets. */
+.reveal .slides .summary-columns { margin-top: 54px; }
+.reveal .slides .summary-topic { --accent: var(--teal); }
+.reveal .slides .summary-topic:nth-child(2) { --accent: var(--purple); }
+.reveal .slides .summary-topic h3 {
+  color: var(--accent);
+  font: 400 39px/1.2 Georgia, "Times New Roman", serif;
+  text-transform: none;
+  letter-spacing: -.02em;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 0 26px;
+}
+.reveal .slides .summary-topic :is(p, ul, ol, li) {
+  font-size: 26px;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.reveal .slides .summary-topic :is(ul, ol) { margin: 0 0 0 1em; }
+.reveal .slides .summary-topic li { margin: 0 0 1em; }
+.reveal .slides .summary-topic li:last-child { margin-bottom: 0; }
+.reveal .slides .summary-topic strong { color: var(--accent); }
+.reveal .slides .summary-topic li::marker { color: var(--accent); }
+.reveal .slides .summary-topic a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .14em;
+  text-decoration-thickness: 1px;
+}
+.reveal .slides .summary-topic a:is(:hover, :focus-visible) {
+  color: var(--purple);
+}
+
+/* The chart fills the space between a subtitle and a single short comment. */
+.reveal .slides section.chart.present,
+.reveal .pdf-page section.chart {
+  display: flex !important;
+  flex-direction: column;
+}
+.reveal .slides .chart :is(.subheading,.explanation) {
+  flex: none;
+  font-size: 22px;
+  line-height: 1.32;
+}
+.reveal .slides .chart :is(.subheading,.explanation) p { line-height: inherit; }
+.reveal .slides .chart .subheading { margin-top: 7px; color: var(--muted); }
+.reveal .slides .chart .subheading p { text-wrap: balance; }
+.reveal .slides .chart .explanation {
+  border-left: 4px solid var(--teal);
+  padding: 2px 0 2px 18px;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+.reveal .chart :is(.subheading,.explanation):not(:has(p,ul,ol)) { display: none; }
+.reveal .slides .chart > p {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 18px 0;
+}
+.reveal .slides .chart > p img {
+  display: block;
+  flex: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+/* Hide the embedded PNG titles so only the editable slide headlines appear. */
+.reveal #plot-3 > p img { clip-path: inset(13% 0 0); transform: translateY(-6.5%); max-height: 114%; }
+.reveal #plot-4 > p img { clip-path: inset(9% 0 0); transform: translateY(-4.5%); max-height: 109%; }
+.reveal #plot-5 > p img { clip-path: inset(9% 0 6.3%); transform: translateY(-1.35%); max-height: 117%; }
+
+/* Live figures and their offline print versions share the same frame. */
+.reveal .chart .live-plot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-origin: center;
+  text-align: left;
+  font: 13px Arial, sans-serif;
+}
+.reveal .chart .live-plot svg { max-width: none; max-height: none; }
+.reveal .chart .ready-plot > img { visibility: hidden; }
+@media print {
+  .reveal .live-plot { display: none !important; }
+  .reveal .chart .ready-plot > img { visibility: visible; }
+}

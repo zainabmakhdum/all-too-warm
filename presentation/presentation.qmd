@@ -1,0 +1,311 @@
+---
+pagetitle: "All Too Warm"
+format:
+  revealjs:
+    width: 1440
+    height: 810
+    margin: 0
+    center: false
+    theme: white
+    css: styles.css
+    slide-number: c/t
+    transition: fade
+    transition-speed: fast
+    html-math-method: mathml
+    progress: false
+    controls: false
+    navigation-mode: linear
+    menu: false
+    auto-stretch: false
+    embed-resources: true
+    include-after-body: assets/hover.html
+---
+
+## All Too Warm {#cover .cover}
+
+![](assets/cover.png){fig-alt="All Too Warm. Heat Vulnerability and Street Tree Planting Equity in NYC. Zainab Makhdum - UNI: zm2369, STAT GR5702."}
+
+::: notes
+Cover illustration generated with ChatGPT.
+:::
+
+## Unequal geography of *shade* {#intro data-topic="Introduction"}
+
+::: motivation
+Street trees cool sidewalks, but some neighborhoods have far less shade than others.
+:::
+
+:::: canopy-goal
+Citywide tree canopy goal in NYC’s 2026 Urban Forest Plan<sup><a href="https://report.urbanforestplan.nyc/NYC-Urban-Forest-Plan-2026.pdf#page=9" target="_blank" rel="noopener noreferrer" aria-label="Source 1, NYC Urban Forest Plan, executive summary">[1]</a></sup>
+
+::: canopy-values
+[23.4%[2021 baseline]{.canopy-year}]{.canopy-start} [→]{.canopy-arrow aria-hidden="true"} [30%[2040 goal]{.canopy-year}]{.canopy-target}
+:::
+::::
+
+::: research-question
+Are new street trees reaching New York City’s most heat-vulnerable neighborhoods, and what might those plantings mean for future shade?
+:::
+
+::: notes
+The citywide goal covers trees on all land, including parks and private property. This study focuses on street plantings and uses 2021 street canopy as its baseline.
+
+[NYC Urban Forest Plan (2026), executive summary, p. 6](https://report.urbanforestplan.nyc/NYC-Urban-Forest-Plan-2026.pdf#page=9)
+:::
+
+## Methodology {#methods .method}
+
+::: method-sources
+Data from NYC Open Data, NYC Parks and the U.S. Census Bureau
+:::
+
+:::: method-counts
+::: count
+**67,727**
+
+street tree planting records after cleaning and filtering
+:::
+
+::: count
+**184**
+
+NYC ZIP Code Tabulation Areas (ZCTAs) in the study
+:::
+
+::: count
+**74**
+
+of those areas scored 4 or 5 on the Heat Vulnerability Index (HVI)
+:::
+::::
+
+::: method-prep
+**Data preparation**
+
+Kept confirmed street tree plantings with valid dates and locations in the study area across four complete planting cycles.
+:::
+
+:::: periods
+::: earlier
+**Earlier period**
+
+[Nov 2022 – Oct 2023]{.cycle} [Nov 2023 – Oct 2024]{.cycle}
+:::
+
+::: later
+**Later period**
+
+[Nov 2024 – Oct 2025]{.cycle} [Nov 2025 – Oct 2026]{.cycle}
+:::
+::::
+
+::: method-note
+<!-- WRITE HERE (Methodology). Edit the sentence below to change the comparison. -->
+I used 2021 street canopy as the baseline and compared neighborhoods using annual plantings per 1,000 residents.
+:::
+
+::: notes
+NYC Open Data · Forestry Tree Points, Planting Spaces and Heat Vulnerability Index
+
+NYC Parks · 2021 street canopy by block
+
+U.S. Census Bureau · 2020 ZCTA boundaries, LODES crosswalk and 2020–2024 ACS population estimates
+:::
+
+## The high-HVI share rose from 49.7% to 67.0% {#plot-3 .chart data-topic="Planting cycles"}
+
+::: subheading
+Each point shows the share of NYC street tree plantings recorded in areas rated 4 or 5 on the Heat Vulnerability Index (HVI) during one November–October cycle.
+:::
+
+![](../figures/plot_03_high_hvi_share.png){fig-alt="Share of recorded street plantings in HVI 4 and 5 areas across four planting cycles."}
+
+::: explanation
+The share of plantings in HVI 4 and 5 areas rose every cycle, gaining 17.3 percentage points from 2022–23 to 2025–26.
+:::
+
+::: notes
+NYC Open Data · Forestry Tree Points, Planting Spaces and HVI&emsp;&ensp;U.S. Census Bureau · 2020 ZCTA boundaries
+:::
+
+## Areas with less canopy saw 91.8% of the net increase {#plot-4 .chart data-topic="Starting canopy"}
+
+::: subheading
+Each line tracks 37 of the 74 high-HVI areas, grouped by whether their 2021 street canopy coverage was below or above the median (24.43%). The groups differed by just seven recorded plantings in the first two years.
+:::
+
+![](../figures/plot_04_plantings_by_starting_canopy.png){fig-alt="Recorded plantings in the two groups of 37 high-HVI areas, split by 2021 street canopy."}
+
+::: explanation
+The lower-canopy half gained 5,668 recorded plantings, accounting for 91.8% of the net gain of 6,176 across all 74 areas.
+:::
+
+::: notes
+NYC Open Data · Forestry Tree Points and HVI&emsp;&ensp;NYC Parks · 2021 street canopy&emsp;&ensp;U.S. Census Bureau · LODES crosswalk
+:::
+
+## Similar vulnerability, similar canopy—opposite changes in planting {#plot-5 .chart data-topic="Neighborhood comparison"}
+
+::: subheading
+Annual planting rates per 1,000 residents in St. Albans and Canarsie. Aggregate improvements can conceal neighborhood-level disparities.
+:::
+
+![](../figures/plot_05_planting_rate_comparison.png){fig-alt="Annual planting rates per 1,000 residents in St. Albans and Canarsie."}
+
+::: explanation
+Both areas had an HVI score of 5 and about 23% street canopy in 2021. But the annual planting rate rose by 10.56 plantings per 1,000 residents in St. Albans and fell by 2.20 in Canarsie.
+:::
+
+::: notes
+Changes below the lines use unrounded rates.
+
+NYC Open Data · Tree Points and HVI&emsp;&ensp;NYC Parks · 2021 canopy&emsp;&ensp;Census · 2020–24 ACS population&emsp;&ensp;NYC Health · Area names
+:::
+
+## A shift toward a wider-crowned oak {#plot-9 .chart data-topic="Crown diameter"}
+
+::: subheading
+Pin oak and bur oak experienced the largest decline and gain, respectively, in planting share among 326 recorded tree types in high-HVI areas between the first and last planting cycles.
+:::
+
+![](../figures/plot_09_oak_plantings_and_crowns.png){fig-alt="Bur oak and pin oak planting shares and estimated crown diameters on the same scale."}
+
+::: explanation
+NYC Parks classifies both as large trees, but bur oak’s potential mature crown diameter is 70–80 feet, compared with 40–50 feet for pin oak.
+:::
+
+::: notes
+NYC Open Data · Forestry Tree Points and HVI&emsp;&ensp;NYC FY 2027 Climate Budget · PDF p. 75&emsp;&ensp;The Morton Arboretum · Oak profiles
+:::
+
+## Six highly vulnerable areas warrant further investigation {#plot-10 .chart data-topic="Field visits"}
+
+::: subheading
+Potential planting opportunities were identified by comparing existing street canopy, recent planting rates, and sites listed as empty across 74 high-HVI areas.
+:::
+
+![](../figures/plot_10_site_review.png){fig-alt="Street canopy and planting rates for 74 high-HVI areas, with six candidates for field visits."}
+
+::: explanation
+In 13 of the 74 high-HVI areas, both 2021 street canopy and the number of trees planted each year per 1,000 residents were below the group medians. Six also had more empty listings per 1,000 residents than the median, making them candidates for field visits.
+:::
+
+::: notes
+NYC Open Data · Tree Points, Planting Spaces and HVI&emsp;&ensp;NYC Parks · 2021 canopy&emsp;&ensp;Census · 2020–24 ACS population&emsp;&ensp;NYC Health · Area names
+:::
+
+## Conclusion {#takeaways .closing}
+
+:::: summary-columns
+::: summary-topic
+<h3>Key takeaways</h3>
+
+- Planting increasingly reached heat-vulnerable neighborhoods, consistent with NYC’s Urban Forest Plan.
+- Lower-canopy areas accounted for **91.8% of the net increase** within high-HVI areas.
+- Progress remained uneven, with six areas warranting further investigation.
+:::
+
+::: summary-topic
+<h3>Limitations</h3>
+
+- The 2021 canopy baseline cannot establish subsequent gains in shade.
+- Rates per 1,000 residents remain sensitive to small population sizes.
+- Despite excluding “Do Not Plant” sites, soil, utilities and sidewalk space require field verification.
+:::
+
+::: summary-topic
+<h3>Future work</h3>
+
+- Track tree survival and changes in canopy coverage.
+- Assess shade at busy, unsheltered bus stops.
+- Compare [New York City’s proposed planting model](https://arxiv.org/abs/2612.02312){target="_blank" rel="noopener noreferrer"} with actual planting patterns.
+:::
+::::
+
+## Sources {#sources .opening}
+
+::: plan-source
+**\[1\]** *NYC Urban Forest Plan* (2026)
+
+[https://report.urbanforestplan.nyc/NYC-Urban-Forest-Plan-2026.pdf#page=9](https://report.urbanforestplan.nyc/NYC-Urban-Forest-Plan-2026.pdf#page=9){target="_blank" rel="noopener noreferrer"}
+:::
+
+:::: source-columns
+::: source-group
+<h3>New York City</h3>
+
+- [Forestry Tree Points](https://data.cityofnewyork.us/d/hn5i-inap){target="_blank" rel="noopener noreferrer"}
+- [Planting Spaces and site types](https://data.cityofnewyork.us/d/82zj-84is){target="_blank" rel="noopener noreferrer"}
+- [Heat Vulnerability Index](https://data.cityofnewyork.us/d/4mhf-duep){target="_blank" rel="noopener noreferrer"}
+- [NYC Health area names (CSV)](https://raw.githubusercontent.com/nychealth/coronavirus-data/master/totals/data-by-modzcta.csv){target="_blank" rel="noopener noreferrer"}
+- [2021 street canopy by block](https://services3.arcgis.com/xJHn8F2NTtwCMFtX/ArcGIS/rest/services/StoryMapCanopy2021/FeatureServer/4){target="_blank" rel="noopener noreferrer"}
+- [Approved Street Trees (PDF)](https://www.nycgovparks.org/pagefiles/52/Street-Trees-List-For-Permits.pdf){target="_blank" rel="noopener noreferrer"}
+:::
+
+::: source-group
+<h3>U.S. Census Bureau</h3>
+
+- [ACS population, 2020–24](https://data.census.gov/table/ACSDT5Y2024.B01003){target="_blank" rel="noopener noreferrer"} [(DAT)](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b01003.dat){target="_blank" rel="noopener noreferrer"}
+- [ACS income, 2020–24](https://data.census.gov/table/ACSDT5Y2024.B19013){target="_blank" rel="noopener noreferrer"} [(DAT)](https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-b19013.dat){target="_blank" rel="noopener noreferrer"}
+- [2020 ZCTAs and land area (ZIP)](https://www2.census.gov/geo/tiger/GENZ2020/shp/cb_2020_us_zcta520_500k.zip){target="_blank" rel="noopener noreferrer"}
+- [LODES crosswalk](https://lehd.ces.census.gov/data/lodes/LODES8/ny/){target="_blank" rel="noopener noreferrer"} [(CSV.GZ)](https://lehd.ces.census.gov/data/lodes/LODES8/ny/ny_xwalk.csv.gz){target="_blank" rel="noopener noreferrer"}
+- [ACS estimate codes](https://www.census.gov/data/developers/data-sets/acs-5year.2024.html){target="_blank" rel="noopener noreferrer"}
+- [ACS handbook, p. 24 (PDF)](https://www.census.gov/content/dam/Census/library/publications/2021/acs/acs_summary_file_handbook_2021.pdf#page=24){target="_blank" rel="noopener noreferrer"}
+:::
+
+::: source-group
+<h3>Other references</h3>
+
+- [NYC Climate Budget, p. 75 (PDF)](https://www.nyc.gov/assets/omb/downloads/pdf/exec26/exec26-nyccbta.pdf#page=75){target="_blank" rel="noopener noreferrer"}
+- [Morton Arboretum, pin oak](https://mortonarb.org/plant-and-protect/trees-and-plants/pin-oak/){target="_blank" rel="noopener noreferrer"}
+- [Morton Arboretum, bur oak](https://mortonarb.org/plant-and-protect/trees-and-plants/bur-oak/){target="_blank" rel="noopener noreferrer"}
+- [Census Reporter, St. Albans](https://censusreporter.org/profiles/86000US11412-11412/){target="_blank" rel="noopener noreferrer"}
+- [Census Reporter, Canarsie](https://censusreporter.org/profiles/86000US11236-11236/){target="_blank" rel="noopener noreferrer"}
+- [Chiang et al. (2026)](https://arxiv.org/abs/2612.02312){target="_blank" rel="noopener noreferrer"}
+:::
+
+::::
+
+## [Appendix A]{.appendix-label} Heat vulnerability varies substantially across New York City boroughs {#plot-1 .chart data-topic="Heat vulnerability"}
+
+::: subheading
+Each bar shows the distribution of Heat Vulnerability Index (HVI) scores across one borough’s ZIP Code Tabulation Areas (ZCTAs). The two darkest sections represent HVI 4 and 5. Their combined share appears above each bar.
+:::
+
+![](../figures/plot_01_hvi_by_borough.png){fig-alt="Distribution of heat vulnerability scores within each borough."}
+
+::: explanation
+The Bronx has the highest share of ZCTAs rated HVI 4 or 5 (80%), followed by Brooklyn (58%) and Queens (37%).
+:::
+
+::: notes
+NYC Open Data · Heat Vulnerability Index (HVI)&emsp;&ensp;NYC Parks · 2021 block IDs&emsp;&ensp;U.S. Census Bureau · LODES crosswalk
+:::
+
+## [Appendix B]{.appendix-label} Mapping the gap between recent planting and potential opportunities {#plot-11 .chart data-topic="Neighborhood maps"}
+
+::: subheading
+Empty listings require additional factors before consideration for planting sites.
+:::
+
+![](../figures/plot_11_neighborhood_maps.png){fig-alt="Maps of empty street site listings and recent plantings in six areas."}
+
+::: explanation
+Across the six areas, NYC listed 5,116 planting spaces as empty in November 2026 and recorded 392 plantings from November 2024 through October 2026.
+:::
+
+::: notes
+NYC Open Data · Forestry Tree Points and Planting Spaces&emsp;&ensp;U.S. Census Bureau · 2020 ZCTA boundaries&emsp;&ensp;NYC Health · Area names
+:::
+
+## AI Usage Disclosure {#ai-disclosure}
+
+I used OpenAI&#39;s Codex to support the following:
+
+- **Brainstorming** - helped identify additional data sources in accordance with the direction I wanted to take the project in. 
+- **Coding and Debugging** - data extraction as well as troubleshooting errors and writing code. 
+- **Visualization Design** - making interactive features, formatting and coloring consistencies, and label positioning.
+- **Repo Cleanup** - requested codex to remove any data/extra notebooks irrelevant to the project that I had previously created. 
+- **Presentation Slides** - title page image generation by codex. Codex helped with visual design, structuring, layout of the slides. Written content and findings are my own. 
+
+All in all - I reviewed and modified AI-generated outputs wherever utilized and made the final decisions regarding any implementation and visual design. 
