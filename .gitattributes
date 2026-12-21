@@ -1,0 +1,4 @@
+# Preserve the exact input bytes used by the checksums on all systems.
+data/raw/** -text
+data/reference/** -text
+data/final_processed/*.csv text eol=lf
