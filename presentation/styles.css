@@ -42,6 +42,20 @@ body:has(section.cover.present) .reveal .slide-number { display: none !important
   object-fit: contain;
 }
 
+/* Replace the course number printed in the artwork with editable text. */
+.reveal section.cover .cover-course {
+  position: absolute;
+  left: 69px;
+  top: 708px;
+  padding: 0 4px 0 3px;
+  background: white;
+  color: #20303c;
+  font: 400 30px/41px Georgia, "Times New Roman", serif;
+  letter-spacing: .02em;
+  white-space: nowrap;
+  print-color-adjust: exact;
+}
+
 /* Project name and short topic label. */
 .reveal section.slide:not(.cover)::before,
 .reveal section.slide[data-topic]::after {

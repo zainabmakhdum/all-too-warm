@@ -23,7 +23,9 @@ format:
 
 ## All Too Warm {#cover .cover}
 
-![](assets/cover.png){fig-alt="All Too Warm. Heat Vulnerability and Street Tree Planting Equity in NYC. Zainab Makhdum - UNI: zm2369, STAT GR5702."}
+![](assets/cover.png){fig-alt="All Too Warm. Heat Vulnerability and Street Tree Planting Equity in NYC. Zainab Makhdum."}
+
+<div class="cover-course">UNI zm2369 · STAT GR5702</div>
 
 ::: notes
 Cover illustration generated with ChatGPT.
